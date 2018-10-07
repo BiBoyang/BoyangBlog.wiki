@@ -6,8 +6,11 @@
 # 倒计时的种类
 在开发过程中，我们基本上只用了这几种方式来实现倒计时
 > 1.PerformSelecter
+
 > 2.NSTimer 
+
 > 3.CADisplayLink
+
 > 4.GCD 
 
 ### PerformSelecter
@@ -345,6 +348,9 @@ gettimeofday和sysctl都会受系统时间影响，但他们二者做一个减�
 
 #### 感谢：
 [深入理解RunLoop](https://blog.ibireme.com/2015/05/18/runloop/)
+
 [从NSTimer的失效性谈起（二）：关于GCD Timer和libdispatch](https://yq.aliyun.com/users/1333828036923774)
+
 [iOS关于时间的处理](http://mrpeak.cn/blog/ios-time/)
+
 [Linux 应用层的时间编程](https://www.ibm.com/developerworks/cn/linux/1307_liuming_linuxtime1/)
