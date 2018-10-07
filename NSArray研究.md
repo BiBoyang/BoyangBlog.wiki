@@ -64,7 +64,7 @@
 4、网上的资料，大多未提及__NSSingleObjectArrayI，可能是后面新增的，理由大概还是为了效率，在此不深究。
 
 为了区别可变和不可变的情况，在init的时候，会根据是NSArray还是NSMutableArray来创建immutablePlaceholder和mutablePlaceholder，它们都是__NSPlaceholderArray类型的。
-####创建数组
+#### 创建数组
 在上面的多种创建数组的方法里，都是最后调用了initWithObjects:count:函数。
 ```
 @interface NSArray<__covariant ObjectType> : NSObject <NSCopying, NSMutableCopying, NSSecureCoding, NSFastEnumeration>
@@ -78,7 +78,7 @@
 @end
 ```
 这就是类族的优点，在创建某个类族的子类的时候，我们不需要实现所有的功能。在CoreFoundation的类蔟的抽象工厂基类（如NSArray、NSString、NSNumber等）中，Primitive methods指的就是这些核心的方法，也就是那些在创建子类时必须要重写的方法，通常在类的interface中声明，在文档中一般也会说明。其他可选实现的方法在Category中声明。同时还需要注意其整个继承树的祖先的Primitive methods也都需要实现。
-####CFArray和NSMutableArray
+#### CFArray和NSMutableArray
 CFArray是CoreFoundation中的，和Foundation中的NSArray相对应，他们是**Toll-Free Bridged**的。通过阅读 [ibireme](https://blog.ibireme.com/2014/02/17/cfarray/)的这篇博客，我们可以知道，CFArray最开始是使用双端队列实现的，但是因为性能问题，后来发生了改变，因为没有开源代码，ibireme只能通过测试来猜测它可能换成[圆形缓冲区](https://en.wikipedia.org/wiki/Circular_buffer)来实现了（但是现在可以确定还是双端队列）。
 任何典型的程序员都知道 C 数组的原理。可以归结为一段能被方便读写的连续内存空间。数组和指针并不相同 (详见 [Expert C Programming](https://link.jianshu.com?t=http%3A%2F%2Fwww.amazon.com%2FExpert-Programming-Peter-van-Linden%2Fdp%2F0131774298) 或 [这篇文章](https://link.jianshu.com?t=http%3A%2F%2Feli.thegreenplace.net%2F2009%2F10%2F21%2Fare-pointers-and-arrays-equivalent-in-c%2F))，不能说：一块被 **malloc** 过的内存空间等同于一个数组 (一种被滥用了的说法)。
 
@@ -98,7 +98,7 @@ CFArray是CoreFoundation中的，和Foundation中的NSArray相对应，他们是
 
 ![](https://upload-images.jianshu.io/upload_images/1342490-fd825000c47dd36a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ![](http://upload-images.jianshu.io/upload_images/1342490-1a27f1fd852e2c30?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-####NSMutableArray的方法
+#### NSMutableArray的方法
 正如 [NSMutableArray Class Reference](https://link.jianshu.com?t=https%3A%2F%2Fdeveloper.apple.com%2Flibrary%2Fios%2Fdocumentation%2FCocoa%2FReference%2FFoundation%2FClasses%2FNSMutableArray_Class%2FReference%2FReference.html) 的讨论，每个 **NSMutableArray** 子类必须实现下面 7 个方法：
 
 *   **- count**
@@ -112,15 +112,15 @@ CFArray是CoreFoundation中的，和Foundation中的NSArray相对应，他们是
 毫不意外的是，**__NSArrayM** 履行了这个规定。然而，**__NSArrayM** 的所有实现方法列表相当短且不包含 21 个额外的在 **NSMutableArray** 头文件列出来的方法。谁负责执行这些方法呢？
 
 这证明它们只是 **NSMutableArray** 类自身的一部分。这会相当的方便：任何 **NSMutableArray** 的子类只须实现 7 个最基本的方法。所有其它高等级的抽象建立在它们的基础之上。例如 **- removeAllObjects** 方法简单地往回迭代，一个个地调用 **- removeObjectAtIndex:**。
-##遍历数组的n个方法
-####1.for 循环
+## 遍历数组的n个方法
+#### 1.for 循环
 ```
 for (int i = 0;  i < array.count; ++i) {
        id object = array[i];
   }
 ```
 
-####2.NSEnumerator
+#### 2.NSEnumerator
 ```
 NSArray *anArray = /*...*/;
 NSEnumerator *enumerator = [anArray objectEnumerator];
@@ -129,7 +129,7 @@ while((object = [enumerator nextObject])!= nil){
 
 }
 ```
-####3.forin
+#### 3.forin
 快速遍历
 ```
 NSArray *anArray = /*...*/;
@@ -137,7 +137,7 @@ for (id object in anArray) {
 
   }
 ```
-####4.enumerateObjectsWithOptions:usingBlock:
+#### 4.enumerateObjectsWithOptions:usingBlock:
 通过block回调，在子线程中遍历，对象的回调次序是乱序的,而且调用线程会等待该遍历过程完成:
 ```
 [array enumerateObjectsWithOptions:NSEnumerationConcurrent usingBlock:^(id  _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
@@ -245,8 +245,8 @@ B,C往后移动了，E的空缺被填补
 
 
 
-##遍历的速度特点探究
-####1.for 循环&for in
+## 遍历的速度特点探究
+#### 1.for 循环&for in
 这两个速度是最快的，我们就以forin为例。forin遵从了`NSFastEnumeration`协议，它只有一个方法：
 ```
 - (NSUInteger)countByEnumeratingWithState:
@@ -257,7 +257,7 @@ B,C往后移动了，E的空缺被填补
 它直接从C数组中取对象。对于可变数组来说，它最多只需要两次就可以获取全部全速。如果数组还没有构成循环，那么第一次就获得了全部元素，跟不可变数组一样。但是如果数组构成了循环，那么就需要两次，第一次获取对象数组的起始偏移到循环数组末端的元素,第二次获取存放在循环数组起始处的剩余元素。
 而for循环之所以慢一点，是因为for循环的时候每次都要调用`objectAtIndex:`
 假如我们遍历的时候不需要获取当前遍历操作所针对的下标，我们就可以选择forin。
-####2.block循环
+#### 2.block循环
 这种循环虽然是最慢的，但是我们在遍历的时候可以直接从block中获取更多的信息，并且可以修改块的方法签名，以免进行类型转换操作。
 ```
 for(NSString *key in aDictionary){
@@ -273,8 +273,11 @@ NSDictionary *aDictionary = /*...*/;
 并且如果需要需要并发的时候，也可以方便的使用dispatch group。
 另外还有一点：如果数组的数量过多，除了block遍历，其他的遍历方法都需要添加autoreleasePool方法来优化。block不需要，因为系统在实现它的时候就已经实现了相关处理。
 
-##参考文献
+## 参考文献
 [Effective Objective-C 2.0:编写高质量iOS与OS X代码的52个有效方法](https://detail.tmall.com/item.htm?spm=a230r.1.14.6.6f3c5210AspBot&id=560781916540&cm_id=140105335569ed55e27b&abbucket=14)
+
  [NSMutableArray Class Reference](https://link.jianshu.com?t=https%3A%2F%2Fdeveloper.apple.com%2Flibrary%2Fios%2Fdocumentation%2FCocoa%2FReference%2FFoundation%2FClasses%2FNSMutableArray_Class%2FReference%2FReference.html)
+
 [CFArray 的历史渊源及实现原理](https://www.desgard.com/CFArray/)
+
 [Objective-C 数组遍历的性能及原理](https://www.jianshu.com/p/66f8410c6bbc)
