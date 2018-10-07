@@ -1,3 +1,4 @@
+# 倒计时
 我们在开发应用的过程中，往往在很多地方需要倒计时，比如说轮播图，验证码，活动倒计时等等。而在实现这些功能的时候，我们往往会遇到很多坑需要我们小心的规避掉。
 因为文章内容的关系，要求大家都有一些runloop的基础知识，当然如果没有，也没什么特别大的问题。这里推荐一下 [ibireme](https://blog.ibireme.com/2015/05/18/runloop/)的这篇文章。
 
@@ -148,7 +149,7 @@ dispatch_resume(timer);
 了解GCD倒计时的原理，需要我们最好阅读一下[libdispatch源码](https://link.jianshu.com/?t=https://opensource.apple.com/tarballs/libdispatch/)。当然，如果你不想阅读，直接往下看也可以。
 `dispatch_source_create`这个API为一个`dispatch_source_t`类型的结构体ds做了分配内存和初始化操作，然后将其返回。
 
-下面从底层源码的角度来研究这几行代码的作用。首先是 `dispatch_source_create` 函数，它和之前见到的 create 函数都差不多，对 dispatchsourcet 对象做了一些初始化工作:
+下面从底层源码的角度来研究这几行代码的作用。首先是 `dispatch_source_create` 函数，它和之前见到的 create 函数都差不多，对 dispatch_source_t 对象做了一些初始化工作:
 ```
 dispatch_source_t ds = NULL;  
 ds = _dispatch_alloc(DISPATCH_VTABLE(source), sizeof(struct dispatch_source_s));  
@@ -162,8 +163,7 @@ return ds;
 
 其次是 **dispatch_source_set_timer**，
 ```
-void
-dispatch_source_set_timer(dispatch_source_t ds,
+void dispatch_source_set_timer(dispatch_source_t ds,
 	dispatch_time_t start,
 	uint64_t interval,
 	uint64_t leeway)
