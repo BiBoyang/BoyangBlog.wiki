@@ -1,14 +1,14 @@
 应用启动流程
 iOS应用的启动可分为pre-main阶段和main()阶段，其中系统做的事情依次是：
 > 1. pre-main阶段
-1.1. 加载应用的可执行文件
-1.2. 加载动态链接库加载器dyld（dynamic loader）
-1.3. dyld递归加载应用所有依赖的dylib（dynamic library 动态链接库）
-> 2. main()阶段
-2.1. dyld调用main() 
-2.2. 调用UIApplicationMain() 
-2.3. 调用applicationWillFinishLaunching
-2.4. 调用didFinishLaunchingWithOptions
+1.1. 加载应用的可执行文件  
+1.2. 加载动态链接库加载器dyld（dynamic loader）  
+1.3. dyld递归加载应用所有依赖的dylib（dynamic library 动态链接库）  
+> 2. main()阶段  
+2.1. dyld调用main()   
+2.2. 调用UIApplicationMain()   
+2.3. 调用applicationWillFinishLaunching  
+2.4. 调用didFinishLaunchingWithOptions  
 
 ## 启动耗时的测量
 在进行优化之前，我们首先应该能测量各阶段的耗时。
@@ -78,8 +78,9 @@ double launchTime = (CFAbsoluteTimeGetCurrent() - StartTime);
 总结起来，好像启动速度优化就一句话：让系统在启动期间少做一些事。当然我们得先清楚工程里做的哪些事是在启动期间做的、对启动速度的影响有多大，然后case by case地分析工程代码，通过放到子线程、延迟加载、懒加载等方式让系统在启动期间更轻松些。
 
 ## 引用
-[阿里数据iOS端启动速度优化的一些经验](https://www.jianshu.com/p/f29b59f4c2b9)
+[阿里数据iOS端启动速度优化的一些经验](https://www.jianshu.com/p/f29b59f4c2b9)  
 [优化 App 的启动时间
-](http://yulingtianxia.com/blog/2016/10/30/Optimizing-App-Startup-Time/#%E6%94%B9%E5%96%84%E5%90%AF%E5%8A%A8%E6%97%B6%E9%97%B4)[今日头条iOS客户端启动速度优化](https://techblog.toutiao.com/2017/01/17/iosspeed/)
-[dylib动态库加载过程分析](https://feicong.github.io/2017/01/14/dylib/index.html)
-[Mach-O 文件格式探索](https://www.desgard.com/iosre-1/)
+](http://yulingtianxia.com/blog/2016/10/30/Optimizing-App-Startup-Time/#%E6%94%B9%E5%96%84%E5%90%AF%E5%8A%A8%E6%97%B6%E9%97%B4)  
+[今日头条iOS客户端启动速度优化](https://techblog.toutiao.com/2017/01/17/iosspeed/)  
+[dylib动态库加载过程分析](https://feicong.github.io/2017/01/14/dylib/index.html)  
+[Mach-O 文件格式探索](https://www.desgard.com/iosre-1/)  
