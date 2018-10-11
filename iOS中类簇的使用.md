@@ -27,8 +27,8 @@
 在使用了NSArray的alloc方法来获取实例时，该方法首先会分类一个属于某类的实例，此实例充当“占位数组”。该数组稍后会转为另一个类的实例，而那个类则是NSArray的实体子类。
 
 因为在之前的文章中陈述过这一段，代码略过，直接上结论：
-不管创建的事可变还是不可变的数组，在**alloc**之后得到的类都是**__NSPlaceholderArray**。而当我们**init**一个不可变的空数组之后，得到的是**__NSArray0**；如果有且只有一个元素，那就是**__NSSingleObjectArrayI**；有多个元素的，叫做 **__NSArrayI**；**init**出来一个可变数组的话，都是 **__NSArrayM**。
-这里**__NSSingleObjectArrayI**，需要说明它的用意：
+不管创建的事可变还是不可变的数组，在**alloc**之后得到的类都是 **__NSPlaceholderArray**。而当我们**init**一个不可变的空数组之后，得到的是 **__NSArray0**；如果有且只有一个元素，那就是 **__NSSingleObjectArrayI**；有多个元素的，叫做 **__NSArrayI**；**init**出来一个可变数组的话，都是 **__NSArrayM**。
+这里 **__NSSingleObjectArrayI**，需要说明它的用意：
 
 #### __NSSingleObjectArrayI
 作为对比，**__NSArrayI**必须要实现
@@ -39,20 +39,21 @@
 
 另外需要说明的是，实际上，__NSArrayM本身只有7个方法，分别是：
 >* - count
-* - objectAtIndex:
-* - insertObject:atIndex:
-* - removeObjectAtIndex:
-* - addObject:
-* - removeLastObject
-* - replaceObjectAtIndex:withObject:
+>* - objectAtIndex:
+>* - insertObject:atIndex:
+>* - removeObjectAtIndex:
+>* - addObject:
+>* - removeLastObject
+>* - replaceObjectAtIndex:withObject:
  
  所有其它高等级的抽象建立在它们的基础之上。例如 - removeAllObjects 方法简单地往回迭代，一个个地调用 - removeObjectAtIndex:。
  
  
  
 ## NSDictionary
- NSDictionary与NSArray类似，不管创建的事可变还是不可变的字典，在**alloc**之后得到的类都是**__NSPlaceholderDictionary**。而当我们**init**一个不可变的空数组之后，得到的是**__NSDictionary0**；如果有且只有一个元素，那就是**__NSSingleEntryDictionaryI**；有多个元素的，叫做 **__NSDictionaryI**；**init**出来一个可变数组的话，都是 **__NSDictionaryM**。
- 不过呢，我这里还调试出了一种很有趣的子类，**__NSFrozenDictionaryM**。
+ NSDictionary与NSArray类似，不管创建的事可变还是不可变的字典，在 **alloc**之后得到的类都是 **__NSPlaceholderDictionary**。而当我们 **init**一个不可变的空数组之后，得到的是 **__NSDictionary0**；如果有且只有一个元素，那就是 **__NSSingleEntryDictionaryI**；有多个元素的，叫做 **__NSDictionaryI**； **init**出来一个可变数组的话，都是 
+ **__NSDictionaryM**。
+ 不过呢，我这里还调试出了一种很有趣的子类， **__NSFrozenDictionaryM**。
  过程是
  ```
  ...
@@ -63,12 +64,12 @@
     self.mutableDictionary = dictionary;
 ...
  ```
- 在违反属性规范的情况下，获得了这个有趣的子类。不过不用担心，这个子类没什么特殊的作用，它仍然会被视为**不可变字典**。也就是说，对它进行改变的操作，会导致程序崩溃。崩溃信息如下：
+ 在违反属性规范的情况下，获得了这个有趣的子类。不过不用担心，这个子类没什么特殊的作用，它仍然会被视为 **不可变字典**。也就是说，对它进行改变的操作，会导致程序崩溃。崩溃信息如下：
  ```
  2018-08-25 09:23:45.214879+0800 setget[90992:17397034] -[__NSFrozenDictionaryM setObject:forKey:]: unrecognized selector sent to instance 0x6000000dde40
 2018-08-25 09:23:45.238002+0800 setget[90992:17397034] *** Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSFrozenDictionaryM setObject:forKey:]: unrecognized selector sent to instance 0x6000000dde40'
  ```
- > 其实在在NSArray中也有个对应的**__NSFrozenArrayM**，不过我没有找到触发条件。不过应该与它类似。
+ > 其实在在NSArray中也有个对应的 **__NSFrozenArrayM**，不过我没有找到触发条件。不过应该与它类似。
  
 ## NSSet
  好吧，NSSet的子类不过是NSDictionary换了个名字而已，不做细讲了。
@@ -77,7 +78,7 @@
 ## NSString 
  重头戏来了！！！
  //以下的结论全部来自64位系统
- 当我们测试创建NSString对象的时候，通过创建NSString不同的对象，并利用**object_getClassName**方法打印对象。
+ 当我们测试创建NSString对象的时候，通过创建NSString不同的对象，并利用 **object_getClassName**方法打印对象。
  ```
 NSString *str1 = @"biboyanggggggg";
 //str1: __NSCFConstantString 
@@ -102,7 +103,7 @@ NSString *str7 = [NSString stringWithFormat:@"1234567890"];
 >* NSTaggedPointerString
  
 #### __NSCFConstantString
-它是一个字符串常量。它的引用计数非常大，是**4294967295**，它的意思是，这个属性，怎么都不会被释放。相同的对象，内存地址是相同的，可以直接使用**==**方法（但是，这个对象的指针的地址依然不同，还是两个不同的对象）。它在编译时就决定的，不能在运行时创建。
+它是一个字符串常量。它的引用计数非常大，是 **4294967295**，它的意思是，这个属性，怎么都不会被释放。相同的对象，内存地址是相同的，可以直接使用 **==**方法（但是，这个对象的指针的地址依然不同，还是两个不同的对象）。它在编译时就决定的，不能在运行时创建。
 更详细的可以查看[念纪的这篇博客](https://blog.cnbluebox.com/blog/2014/04/16/nsstringte-xing-fen-xi-xue-xi/)
 
 #### __NSCFString
@@ -114,7 +115,7 @@ NSString *str7 = [NSString stringWithFormat:@"1234567890"];
 >* 苹果之前说过，使用Tagged Pointer技术之后，在内存上读取的速度快了3倍，创建时的速度比以前快106倍。
  
  当然，这么做其实也是会有问题的，因为它并不是一个真正的对象，当你想要想其他普通的对象一样获取指针的时候，编译器直接就会报错（因为它也是在编译时创建的，而且压根没有isa指针）。
- 编译器会告诉你正确的方法：改为使用**object_getClass()**。
+ 编译器会告诉你正确的方法：改为使用 **object_getClass()**。
  
  
  
