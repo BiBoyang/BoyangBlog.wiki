@@ -1,4 +1,4 @@
-# SDWebImage (v4.4.1)
+# SDWebImage (v4.4.1)-SDWebImageManager
 以在一个UIImageView上加载网络图片为例，看看要经历那些流程。
 第一步，调用
 ```
