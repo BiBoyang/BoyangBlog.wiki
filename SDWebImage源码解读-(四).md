@@ -152,6 +152,85 @@
 ```
 我猜想这里使用MD5的原因：
 > 一方面可能是因为安全策略的原因。但是更重要的是保证存储的key的读取安全。
- 比如说，有一个这样的图片url **http://img.com/bby** 。按照SDWebImage的存储策略，可能会形成类似这样的key: **/var/Applications/[application]/documents/http://img.com/bby** ，甚至可能更混乱的路径。
+ 比如说，有一个这样的图片url**http://img.com/bby**。按照SDWebImage的存储策略，可能会形成类似这样的key:**/var/Applications/[application]/documents/http://img.com/bby**，甚至可能更混乱的路径。
  
+## 缓存图片
+  ```
+  //根据key去异步缓存image，toDisk为NO不存储在磁盘 多加一个imageData图片data
+- (void)storeImage:(nullable UIImage *)image
+         imageData:(nullable NSData *)imageData
+            forKey:(nullable NSString *)key
+            toDisk:(BOOL)toDisk
+        completion:(nullable SDWebImageNoParamsBlock)completionBlock {
+    if (!image || !key) {
+        if (completionBlock) {
+            completionBlock();
+        }
+        return;
+    }
+    // if memory cache is enabled
+    if (self.config.shouldCacheImagesInMemory) {
+        NSUInteger cost = SDCacheCostForImage(image);
+        [self.memCache setObject:image forKey:key cost:cost];
+    }
+    
+    if (toDisk)
+    {
+        //异步串行队列
+        dispatch_async(self.ioQueue, ^{
+            @autoreleasepool {
+                NSData *data = imageData;
+                if (!data && image) {
+                    // If we do not have any data to detect image format, check whether it contains alpha channel to use PNG or JPEG format
+                    SDImageFormat format;
+                    if (SDCGImageRefContainsAlpha(image.CGImage)) {
+                        format = SDImageFormatPNG;
+                    } else {
+                        format = SDImageFormatJPEG;
+                    }
+                    data = [[SDWebImageCodersManager sharedInstance] encodedDataWithImage:image format:format];
+                }
+                [self _storeImageDataToDisk:data forKey:key];
+            }
+            
+            if (completionBlock) {
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    completionBlock();
+                });
+            }
+        });
+    } else {
+        if (completionBlock) {
+            completionBlock();
+        }
+    }
+}
+
+// Make sure to call form io queue by caller
+- (void)_storeImageDataToDisk:(nullable NSData *)imageData forKey:(nullable NSString *)key {
+    if (!imageData || !key) {
+        return;
+    }
+    
+    if (![self.fileManager fileExistsAtPath:_diskCachePath]) {
+        [self.fileManager createDirectoryAtPath:_diskCachePath withIntermediateDirectories:YES attributes:nil error:NULL];
+    }
+    
+    // get cache Path for image key
+    NSString *cachePathForKey = [self defaultCachePathForKey:key];
+    // transform to NSUrl
+    NSURL *fileURL = [NSURL fileURLWithPath:cachePathForKey];
+    
+    [imageData writeToURL:fileURL options:self.config.diskCacheWritingOptions error:nil];
+    
+    // disable iCloud backup
+    if (self.config.shouldDisableiCloud) {
+        [fileURL setResourceValue:@YES forKey:NSURLIsExcludedFromBackupKey error:nil];
+    }
+}
+
+  ```
+  可以发现，缓存数据需要在串行队列 **ioQueue** 中同步执行，主要任务就是新建存储图片数据的文件夹，并使用 **[_fileManager createFileAtPath:cachePathForKey contents:imageData attributes:nil]** 把imageData写入该路径下。
+
+
   
