@@ -1,4 +1,3 @@
-# SDWebImage源码解读 (三)
 # SDWebImage (v4.4.1)-SDWebImageDownloader
 ```
 - (nullable SDWebImageDownloadToken *)downloadImageWithURL:(nullable NSURL *)url
