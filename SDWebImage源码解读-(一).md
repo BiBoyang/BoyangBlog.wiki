@@ -1,4 +1,3 @@
-# SDWebImage源码解读 (一)
 # SDWebImage (v4.4.1)
 特点:
 >*  Categories for UIImageView, UIButton, MKAnnotationView adding web image and cache management
