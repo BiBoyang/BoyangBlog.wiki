@@ -152,6 +152,6 @@
 ```
 我猜想这里使用MD5的原因：
 > 一方面可能是因为安全策略的原因。但是更重要的是保证存储的key的读取安全。
- 比如说，有一个这样的图片url**http://img.com/bby**。按照SDWebImage的存储策略，可能会形成类似这样的key:**/var/Applications/[application]/documents/http://img.com/bby**，甚至可能更混乱的路径。
+ 比如说，有一个这样的图片url **http://img.com/bby** 。按照SDWebImage的存储策略，可能会形成类似这样的key: **/var/Applications/[application]/documents/http://img.com/bby** ，甚至可能更混乱的路径。
  
   
