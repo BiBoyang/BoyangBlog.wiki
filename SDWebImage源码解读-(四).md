@@ -1,3 +1,4 @@
+# SDWebImage源码解读 (四)
 # SDWebImage (v4.4.1)-SDWebImageCache
 ```
 
@@ -232,5 +233,21 @@
   ```
   可以发现，缓存数据需要在串行队列 **ioQueue** 中同步执行，主要任务就是新建存储图片数据的文件夹，并使用 **[_fileManager createFileAtPath:cachePathForKey contents:imageData attributes:nil]** 把imageData写入该路径下。
 
-
+## 判断图片类型
+使用这个方法来判断
+```
+BOOL SDCGImageRefContainsAlpha(CGImageRef imageRef) {
+    if (!imageRef) {
+        return NO;
+    }
+    CGImageAlphaInfo alphaInfo = CGImageGetAlphaInfo(imageRef);
+    BOOL hasAlpha = !(alphaInfo == kCGImageAlphaNone ||
+                      alphaInfo == kCGImageAlphaNoneSkipFirst ||
+                      alphaInfo == kCGImageAlphaNoneSkipLast);
+    return hasAlpha;
+}
+```
+这个方法实际上是判断图片是否包含alpha通道
+>* jpeg是有损压缩，可能会造成图片的破坏，并且没有alpha通道；
+>* PNG是一种无损压缩。不会破坏图片，可以有透明效果。 
   
