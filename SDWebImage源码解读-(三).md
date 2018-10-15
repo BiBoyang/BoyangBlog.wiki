@@ -53,6 +53,8 @@
 //下载url作为key value是具体的下载operation 用字典来存储，方便cancel等操作
 @property (strong, nonatomic, nonnull) NSMutableDictionary<NSURL *, NSOperation<SDWebImageDownloaderOperationInterface> *> *URLOperations;
 ```
+在这里，也同样通过使用这个字典key不会重复的特性，来防止同一个url多次请求。
+
 这里我们会去创建一个新的方法；
 ```
 - (NSOperation<SDWebImageDownloaderOperationInterface> *)createDownloaderOperationWithUrl:(nullable NSURL *)url
