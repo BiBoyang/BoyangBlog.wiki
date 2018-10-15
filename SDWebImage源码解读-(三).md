@@ -1,3 +1,4 @@
+# SDWebImage源码解读 (三)
 # SDWebImage (v4.4.1)-SDWebImageDownloader
 ```
 - (nullable SDWebImageDownloadToken *)downloadImageWithURL:(nullable NSURL *)url
@@ -53,7 +54,7 @@
 //下载url作为key value是具体的下载operation 用字典来存储，方便cancel等操作
 @property (strong, nonatomic, nonnull) NSMutableDictionary<NSURL *, NSOperation<SDWebImageDownloaderOperationInterface> *> *URLOperations;
 ```
-在这里，也同样通过使用这个字典key不会重复的特性，来防止同一个url多次请求。
+
 
 这里我们会去创建一个新的方法；
 ```
@@ -124,7 +125,7 @@
 ```
 这个方法来进行一套回调，在获取到网络回调的时候，会先遍历数组，然后会根据url来作为key，获取这里所有key对应的回调。
 这里为了保证不出线程冲突，使用了dispatch_semaphore_wait这个lock。
->* 这里使用这个有意思的，有dictionary属性array的原因，是因为array是有序的。可以变相的使这个艰巨array和dictionary的特性。
+>* 这里使用这个有意思的，有dictionary属性array的原因，是因为array是有序的。可以变相的使这个兼具array和dictionary的特性。利用dictionary的hash能力，保证同一个url只会下载一次。
 
 在NSOperation中，有三个状态来表示任务状态
 * **isExecuting** - 代表任务正在执行中
