@@ -1,4 +1,3 @@
-# SDWebImage源码解读 (四)
 # SDWebImage (v4.4.1)-SDWebImageCache
 ```
 
