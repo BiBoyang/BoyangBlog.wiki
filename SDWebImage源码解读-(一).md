@@ -152,7 +152,7 @@
 ```
  **strcmp()**是c语言的字符串比较函数. strcmp(s1，s2) 判断两个字符串s1和s2是否相同，相同== 0； 如果当前线程已经是主线程了，那么在调用**dispatch_async(dispatch_get_main_queue(), block)**有可能会出现crash；如果当前线程不是主线程，调用**dispatch_async(dispatch_get_main_queue(), block)**。
  通过这样的判断，可以保证是主线程当前队列。
- 
+  这么做的原因是可以[查看这个](https://github.com/lionheart/openradar-mirror/issues/7053)。以及张星宇的[这篇文章](https://bestswifter.com/zhu-xian-cheng-zhong-ye-bu-jue-dui-an-quan-de-ui-cao-zuo/)。
 #### 修改图片尺寸
 有时候，后台传给我们的图片是有多张的，需要去适配屏幕大小。
 我们需要判断标识的比例来进行调整。
