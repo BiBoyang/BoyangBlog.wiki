@@ -215,4 +215,20 @@ inline UIImage *SDScaledImageForKey(NSString * _Nullable key, UIImage * _Nullabl
 #endif
 }
 ```
- 
+ ## 图片加载的顺序
+#### 从磁盘里获取图片
+1.磁盘区拷贝数据到内核缓冲区；
+
+2.内核缓冲区复制数据到用户控件；
+
+3.生成UIImageView并赋值；
+
+4.如果图像是未解码的PNG/JPEG，就解码为位图数据；
+
+5.CATransation捕获到UIImageView layer树变化；
+
+6.主线程提交CATranstion开始渲染；
+
+7.若没有字节对齐，先进行字节对齐；
+
+8.GPU处理位图数据，开始渲染。
