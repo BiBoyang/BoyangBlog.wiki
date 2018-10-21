@@ -194,7 +194,7 @@ static inline void reallySetProperty(id self, SEL _cmd, id newValue, ptrdiff_t o
 在使用的时候，就分别是 **copy** 和 **mutableCopy** 两种方法，也就是**NSCopying**和**NSMutableCopying** 协议。
 我们可以认为，在自动实现的setter方法中，实际上是执行了一个 [obj copy];的方法。
 
-#### weak
+##### weak
 weak方法是用来在某些情况下替代strong的属性。它的特点是，不会使对象的引用计数加1，可以避免循环引用问题；并且不会保留传入的对象。如果对象被释放，那么对应的实例变量会被自动设置为nil，不会变成野指针。
 有关weak更多的可以查看这篇文章。
 
@@ -202,6 +202,14 @@ weak方法是用来在某些情况下替代strong的属性。它的特点是，�
 比如属性中的getter=isOn。
 这种方法一般在使用BOOL值的时候用来指定方法名。了解的并不是很多。
 
+#### nullable&nonnull
+
+nullable表示对象可以是NULL或nil，而nonnull表示对象不应该为空。
+比如说
+```
+@property (nonatomic, weak, nullable) id object;
+@property (nonatomic, strong, nonnull) NSString *str;
+```
 
 # 参考资料
 [iOS @property探究(二): 深入理解](https://www.jianshu.com/p/44d12884e24e)
