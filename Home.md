@@ -1,1 +1,1 @@
-Welcome to the Study wiki!
+伯阳乱写东西的地方
