@@ -27,7 +27,7 @@ struct property_t {
     const char *attributes;
 };
 ```
-这里attributes本质是**objc_property_attribute_t**，定义了property的一些属性，定义如下：
+这里attributes本质是 **objc_property_attribute_t**，定义了property的一些属性，定义如下：
 ```
 /// Defines a property attribute
 typedef struct {
@@ -35,7 +35,7 @@ typedef struct {
     const char *value;          /**< The value of the attribute (usually empty) */
 } objc_property_attribute_t;
 ```
-我们使用**property_getAttributes**方法，可以知道包括类型、原子性、内存语义和实例变量等。在下面我们可以看到相关代码。
+我们使用 **property_getAttributes**方法，可以知道包括类型、原子性、内存语义和实例变量等。在下面我们可以看到相关代码。
 ## 关键字
 默认状况下，关键字是 **strong**, **atomic**, **readwrite**。
 
@@ -81,7 +81,7 @@ typedef struct {
     )
 ```
 然后通过[官方文档](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtPropertyIntrospection.html)，查阅到T表示类型，C表示copy，N表示nonatomic，V表示实例变量。
-这里多出来一个**.cxx_destruct**，可以查看sunnyxx的[ARC下dealloc过程及.cxx_destruct的探究](http://blog.sunnyxx.com/2014/04/02/objc_dig_arc_dealloc/)来理解。
+这里多出来一个 **.cxx_destruct**，可以查看sunnyxx的[ARC下dealloc过程及.cxx_destruct的探究](http://blog.sunnyxx.com/2014/04/02/objc_dig_arc_dealloc/)来理解。
 这个方法简单来讲作用如下
 > 1.只有在ARC下这个方法才会出现（试验代码的情况下）
 2.只有当前类拥有实例变量时（不论是不是用property）这个方法才会出现，且父类的实例变量不会导致子类拥有这个方法
@@ -191,7 +191,7 @@ static inline void reallySetProperty(id self, SEL _cmd, id newValue, ptrdiff_t o
 }
 ```
 
-在使用的时候，就分别是 **copy** 和 **mutableCopy** 两种方法，也就是**NSCopying**和**NSMutableCopying** 协议。
+在使用的时候，就分别是 **copy** 和 **mutableCopy** 两种方法，也就是 **NSCopying**和 **NSMutableCopying** 协议。
 我们可以认为，在自动实现的setter方法中，实际上是执行了一个 [obj copy];的方法。
 
 ##### weak
