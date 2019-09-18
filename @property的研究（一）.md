@@ -17,18 +17,18 @@
 ## 原理
 编译器在编译期为实例变量添加的setter、getter方法。
 在 **runtime.h**文件中，定义如下
-```
+```C++
 typedef struct objc_property *objc_property_t;
 ```
 而objc_property是一个结构体，包括name和attributes，定义如下：
-```
+```C++
 struct property_t {
     const char *name;
     const char *attributes;
 };
 ```
 这里attributes本质是 **objc_property_attribute_t**，定义了property的一些属性，定义如下：
-```
+```C++
 /// Defines a property attribute
 typedef struct {
     const char *name;           /**< The name of the attribute */
@@ -41,11 +41,11 @@ typedef struct {
 
 用@property的时候会自动创建创建实例变量和setter、getter方法。
 我们写一个属性:
-```
+```C++
 @property (nonatomic, copy) NSString *Balaeniceps_rex;
 ```
 然后利用 **class_copyPropertyList** 和 **class_copyMethodList**方法查看属性和方法
-```
+```C++
     unsigned int propertyCount;
     objc_property_t *propertyList = class_copyPropertyList([self class], &propertyCount);
     for (unsigned int i = 0; i< propertyCount; i++)
@@ -71,7 +71,7 @@ typedef struct {
     NSLog(@"方法列表:%@",methodList);
 ```
 打印出来结果
-```
+```C++
 属性信息__T@"NSString",C,N,V_Balaeniceps_rex
 方法列表:(
     "Balaeniceps_rex",
@@ -93,7 +93,7 @@ atomic和nonatomic的主要区别是系统自动生成的getter/setter方法不�
  系统生成的 getter/setter 会保证 get、set 操作的完整性，不受其他线程影响。比如，线程 A 的 getter 方法运行到一半，线程 B 调用了 setter：那么线程 A 的 getter 还是能得到一个完好无损的对象。当然，这也造成了比nonatomic慢。
 但是atomic并不是实际场景中的“安全”。它只保证本身的setter和getter方法安全，但是不保证它会不会被销毁，以及使用过程中添加到其他对象中的修改。
 这里我们可以查看源码
-```
+```C++
 id objc_getProperty(id self, SEL _cmd, ptrdiff_t offset, BOOL atomic) {
     if (offset == 0) {
         return object_getClass(self);
@@ -114,7 +114,7 @@ id objc_getProperty(id self, SEL _cmd, ptrdiff_t offset, BOOL atomic) {
 }
 ```
 在执行getter方法的时候，如果不是atomic的话，是不会加锁并进行额外的retain的。
-```
+```C++
 void objc_setProperty_atomic(id self, SEL _cmd, id newValue, ptrdiff_t offset)
 {
     reallySetProperty(self, _cmd, newValue, offset, true, false, false);
@@ -182,7 +182,7 @@ static inline void reallySetProperty(id self, SEL _cmd, id newValue, ptrdiff_t o
 >* 深拷贝指的是，在拷贝对象自身的时候，将其底层数据一并复制过去。浅拷贝指的是只拷贝对象本身。
 我们查看runtime源码，可以知道，是存在两个copy方法的。
 
-```
+```C++
 + (id)copyWithZone:(struct _NSZone *)zone {
     return (id)self;
 }
@@ -206,7 +206,7 @@ weak方法是用来在某些情况下替代strong的属性。它的特点是，�
 
 nullable表示对象可以是NULL或nil，而nonnull表示对象不应该为空。
 比如说
-```
+```C++
 @property (nonatomic, weak, nullable) id object;
 @property (nonatomic, strong, nonnull) NSString *str;
 ```
