@@ -3,7 +3,7 @@
 [官方文档](https://developer.apple.com/library/archive/releasenotes/ObjectiveC/ModernizationObjC/AdoptingModernObjective-C/AdoptingModernObjective-C.html#//apple_ref/doc/uid/TP40014150-CH1-SW13)
 ## @property的创造原因
 在不使用属性的时候，我们往往会如下创建对象
-```
+```OC
 @implementation ViewController
 {
     NSString *aaa;   
