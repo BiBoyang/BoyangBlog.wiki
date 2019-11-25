@@ -3,6 +3,7 @@
 [官方文档](https://developer.apple.com/library/archive/releasenotes/ObjectiveC/ModernizationObjC/AdoptingModernObjective-C/AdoptingModernObjective-C.html#//apple_ref/doc/uid/TP40014150-CH1-SW13)
 ## @property的创造原因
 在不使用属性的时候，我们往往会如下创建对象
+
 ```C++
 @implementation ViewController
 {
@@ -17,6 +18,7 @@
 ## 原理
 编译器在编译期为实例变量添加的setter、getter方法。
 在 **runtime.h**文件中，定义如下
+
 ```C++
 typedef struct objc_property *objc_property_t;
 ```
